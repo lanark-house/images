@@ -1,0 +1,35 @@
+name: Build backup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - backup/**
+      - .github/workflows/build-backup.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Publish with apko
+        id: publish
+        uses: chainguard-images/actions/apko-publish@dc798ba89d2b83c24bb8467487d581c0932535fa # main
+        with:
+          config: backup/config.yaml
+          tag: ghcr.io/${{ github.repository }}/backup:latest ghcr.io/${{ github.repository }}/backup:sha-${{ github.sha }}
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-name: ghcr.io/${{ github.repository }}/backup
+          subject-digest: ${{ steps.publish.outputs.digest }}
+          push-to-registry: true
