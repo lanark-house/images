@@ -1,0 +1,23 @@
+contents:
+  repositories:
+    - https://dl-cdn.alpinelinux.org/alpine/v3.24/main
+    - https://dl-cdn.alpinelinux.org/alpine/v3.24/community
+  packages:
+    - alpine-base
+    - postgresql18-client
+    - kubectl
+    - bash
+
+    # community package
+    - restic
+
+entrypoint:
+  command: /bin/sh -l
+
+# optional environment configuration
+environment:
+  PATH: /usr/local/sbin:/usr/local/bin:/usr/bin:/usr/sbin:/sbin:/bin:/usr/libexec/postgresql18
+
+archs:
+  - x86_64
+  - aarch64
