@@ -9,4 +9,4 @@ Container image definitions for the lanark.house cluster.
 | `ssh-client/` | apko config | Alpine with bash and openssh-client |
 | `vscode-tunnel/` | Dockerfile | Ubuntu with the VS Code CLI for tunnel access |
 
-The images are built manually and published to GHCR. The cluster workloads consume the backup and pdsadmin images as `ghcr.io/lanark-house/k8s/backup` (digest-pinned) and `ghcr.io/lanark-house/k8s/pdsadmin:latest`.
+GitHub Actions builds and publishes the images to `ghcr.io/lanark-house/images/<name>` on every push to main (which arrives here by the GitLab push mirror), each with a build provenance attestation: SLSA provenance from `actions/attest-build-provenance` for the apko images, BuildKit `mode=max` provenance and SBOM attestations for the Dockerfile images. The cluster workloads still consume the previously published `ghcr.io/lanark-house/k8s/backup` (digest-pinned) and `ghcr.io/lanark-house/k8s/pdsadmin:latest` until their image references are migrated.
