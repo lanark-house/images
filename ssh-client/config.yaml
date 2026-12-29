@@ -1,0 +1,14 @@
+contents:
+  repositories:
+    - https://dl-cdn.alpinelinux.org/alpine/v3.24/main
+    - https://dl-cdn.alpinelinux.org/alpine/v3.24/community
+  packages:
+    - bash
+    - openssh-client
+
+entrypoint:
+  command: /usr/bin/ssh
+
+archs:
+  - x86_64
+  - aarch64
